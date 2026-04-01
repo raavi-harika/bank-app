@@ -1,0 +1,25 @@
+name: CI/CD Pipeline
+
+on:
+  push:
+    branches: [ "main" ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout Code
+      uses: actions/checkout@v2
+
+    - name: Build Docker Image
+      run: docker build -t bank-app .
+
+    - name: Run Container
+      run: docker run -d -p 5000:5000 bank-app
+
+    - name: Wait for App
+      run: sleep 5
+
+    - name: Test API
+      run: curl http://localhost:5000
